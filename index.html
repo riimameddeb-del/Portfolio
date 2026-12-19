@@ -109,6 +109,8 @@ section.block{padding:110px 0 40px}
 .wick-cover .glow{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,170,60,.45),rgba(255,120,30,0) 65%);top:18%}
 .wick-cover .flame{position:relative;font-size:56px;filter:drop-shadow(0 0 18px rgba(255,160,60,.8))}
 .wick-cover b{position:relative;font-size:26px;letter-spacing:.06em} .wick-cover small{position:relative;font-size:12px;color:#d9b98a;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.musee-cover{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 50% 35%,#3b3f8f 0%,#1d1f4a 55%,#0d0e24 100%);color:#eef0ff;font-family:var(--sans)}
+.musee-cover .ico{font-size:54px;filter:drop-shadow(0 0 16px rgba(140,150,255,.6))} .musee-cover b{font-size:24px;letter-spacing:.04em} .musee-cover small{font-size:12px;color:#b9bdf5;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .kofi-cover{width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#ff8f6b,#ff5e5b 40%,#8b2fc9 100%)}
 .kofi-cover .phone{width:34%;aspect-ratio:9/18;border-radius:26px;background:#fff;border:6px solid #111;box-shadow:0 20px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#111;font-family:var(--sans)}
 .kofi-cover .cup{font-size:34px} .kofi-cover b{font-size:16px} .kofi-cover small{font-size:10px;color:#555;text-align:center;padding:0 10px}
@@ -464,6 +466,21 @@ const PROJECTS = [
     links: [{ label: 'Tester le prototype', url: 'https://www.figma.com/proto/N0agTOxXC4GKksqHdKKqAA/IA-cad%C3%A9mie?node-id=0-1', main: true }]
   },
   {
+    id: 'musee', cat: 'autres', catLabel: 'VR',
+    title: 'The Virtual Museum',
+    meta: 'Réalité virtuelle · Unity',
+    short: "Un musée en 3D à visiter avec un casque de réalité virtuelle, présenté en anglais avec des démonstrations en direct.",
+    coverHtml: `<div class="musee-cover"><span class="ico">🏛️</span><b>The Virtual Museum</b><small>Réalité virtuelle · Unity</small></div>`,
+    points: [
+      "Environnement 3D sous Unity, conçu pour être parcouru avec un casque VR.",
+      "Affiche et flyers « The Virtual Museum » pour présenter l'expérience.",
+      "Présentation orale en anglais et démonstrations en direct avec le casque."
+    ],
+    role: "Conception de l'environnement 3D, supports de communication et présentation.",
+    tech: ['Unity', 'Réalité virtuelle', 'Casque VR', 'Anglais'],
+    links: []
+  },
+  {
     id: 'robots', cat: 'autres', catLabel: 'Vidéo',
     title: 'Les robots sous-marins',
     meta: 'Vidéo de vulgarisation',
@@ -486,7 +503,6 @@ const WIP = [
   { ico: '🚇', title: 'Runner 3D', type: 'Jeu inspiré de Subway Surfers · Unity 3D', desc: "Trains, rails et obstacles, personnage animé avec Mixamo, pièces à ramasser et menu." },
   { ico: '🛋️', title: 'Modélisation 3D', type: 'Blender', desc: "Un salon complet (mobilier, éclairage, matériaux) ; un téléphone et une radio en cours de modélisation." },
   { ico: '🔺', title: 'Escape game VR', type: 'Unreal Engine · Réalité virtuelle', desc: "Un escape game pour casque VR dans lequel le joueur explore l'intérieur d'une pyramide." },
-  { ico: '🏛️', title: 'Musée virtuel VR', type: 'Unity · Réalité virtuelle', desc: "Un musée en 3D à visiter avec un casque VR, présenté en anglais avec démonstration en direct." },
   { ico: '🎓', title: 'StageFlow', type: 'Application web · Équipe de 3', desc: "Gestion des stages entre étudiants et entreprises : Angular, Spring Boot, MySQL, rôles et authentification JWT." },
   { ico: '🔎', title: 'UniSearch', type: 'Moteur de recherche', desc: "Indexation et recherche de documents dans un corpus universitaire." }
 ];
