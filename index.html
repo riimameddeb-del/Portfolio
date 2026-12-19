@@ -105,6 +105,10 @@ section.block{padding:110px 0 40px}
 .links a:hover,.links button:hover{border-color:var(--lime);color:var(--lime)}
 .links .main{background:var(--lime);color:#0b0d12;border-color:var(--lime)}
 .links .main:hover{color:#0b0d12;background:#d6ff6e}
+.wick-cover{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;background:radial-gradient(circle at 50% 60%,#3a2414 0%,#1a120c 45%,#0b0907 100%);color:#f6e7c8;font-family:var(--sans)}
+.wick-cover .glow{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,170,60,.45),rgba(255,120,30,0) 65%);top:18%}
+.wick-cover .flame{position:relative;font-size:56px;filter:drop-shadow(0 0 18px rgba(255,160,60,.8))}
+.wick-cover b{position:relative;font-size:26px;letter-spacing:.06em} .wick-cover small{position:relative;font-size:12px;color:#d9b98a;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .kofi-cover{width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#ff8f6b,#ff5e5b 40%,#8b2fc9 100%)}
 .kofi-cover .phone{width:34%;aspect-ratio:9/18;border-radius:26px;background:#fff;border:6px solid #111;box-shadow:0 20px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#111;font-family:var(--sans)}
 .kofi-cover .cup{font-size:34px} .kofi-cover b{font-size:16px} .kofi-cover small{font-size:10px;color:#555;text-align:center;padding:0 10px}
@@ -391,6 +395,24 @@ const PROJECTS = [
     ]
   },
   {
+    id: 'wickfall', cat: 'jeux', catLabel: 'Jeu',
+    title: 'Wickfall',
+    meta: '2026 · Jeu d\'action-aventure 2D · Examen « Animation 2D avancée »',
+    short: "Un golem de cire qui fond au contact des ennemis, dans des niveaux sombres éclairés par des braseros. Commencé en DS, puis complété pour l'examen avec un système de tir et une architecture client-serveur.",
+    coverHtml: `<div class="wick-cover"><div class="glow"></div><span class="flame">🕯️</span><b>Wickfall</b><small>Golem de cire · Unity 2D</small></div>`,
+    points: [
+      "Gameplay : la cire du golem fond quand il est touché, gouttes de cire à ramasser, braseros à allumer pour éclairer le niveau (lumières 2D), coup d'épée.",
+      "Système de tir : projectile en prefab, animation de tir et son, collision avec les ennemis, destruction après un impact ou après un délai.",
+      "Architecture client-serveur : le jeu et une application d'administration (projet Unity séparé) partagent un fichier JSON qui sert de base de données.",
+      "Interface d'administration : liste des niveaux, Transform du joueur (position, rotation, échelle), chargement et enregistrement des données.",
+      "Contrôle de la progression : les niveaux se débloquent dans l'ordre ; si le joueur saute un niveau, le serveur le détecte et le ramène au dernier niveau autorisé.",
+      "Bouton « Continuer » : récupère la dernière scène et le Transform enregistrés, recharge la partie et la reprend avec une transition en fondu (Fade In)."
+    ],
+    role: "Conception, programmation du gameplay et des animations, application serveur d'administration.",
+    tech: ['Unity 2D', 'C#', 'Input System', 'Lumières 2D', 'JSON', 'Client-serveur'],
+    links: [{ label: 'Code source', url: 'https://github.com/riimameddeb-del/Wickfall', main: true }]
+  },
+  {
     id: 'kofi', cat: 'web', catLabel: 'Mobile',
     title: 'Ko-fi',
     meta: 'Application mobile · iOS, Android, Web',
@@ -458,7 +480,6 @@ const PROJECTS = [
 
 /* ======== PROJETS EN COURS ======== */
 const WIP = [
-  { ico: '🕯️', title: 'Wickfall', type: 'Jeu d\'action-aventure 2D · Unity', desc: "Un golem de cire qui fond au contact des ennemis. Système de tir ajouté ; en cours : sauvegarde client-serveur en JSON et administration des niveaux.", link: 'https://github.com/riimameddeb-del/Wickfall' },
   { ico: '🚇', title: 'Runner 3D', type: 'Jeu inspiré de Subway Surfers · Unity 3D', desc: "Trains, rails et obstacles, personnage animé avec Mixamo, pièces à ramasser et menu." },
   { ico: '🛋️', title: 'Modélisation 3D', type: 'Blender', desc: "Un salon complet (mobilier, éclairage, matériaux) ; un téléphone et une radio en cours de modélisation." },
   { ico: '🔺', title: 'Escape game VR', type: 'Unreal Engine · Réalité virtuelle', desc: "Un escape game pour casque VR dans lequel le joueur explore l'intérieur d'une pyramide." },
