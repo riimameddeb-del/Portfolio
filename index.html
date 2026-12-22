@@ -418,6 +418,28 @@ const PROJECTS = [
     ]
   },
   {
+    id: 'laststation', cat: 'jeux', catLabel: 'Jeu',
+    title: 'Last Station',
+    meta: '2026 · Jeu de course infinie en 3D',
+    short: "Run Through the Wild : Amy court à travers une gare abandonnée reprise par la forêt. Il faut éviter les trains, sauter les barrières, rouler sous les murs et ramasser un maximum de pièces.",
+    cover: 'assets/laststation/poster.jpg',
+    video: { type: 'mp4', src: 'assets/laststation/demo.mp4', poster: 'assets/laststation/poster.jpg' },
+    points: [
+      "Course sur deux voies dans un décor qui se crée à l'infini devant le joueur et disparaît derrière lui.",
+      "Trains qui démarrent à l'approche du joueur (avec son 3D), barrières à sauter et murs à passer en roulade.",
+      "Chaque choc ralentit l'héroïne et la caméra la rattrape : au 4ᵉ, la partie est perdue.",
+      "Vitesse qui augmente par paliers tous les 200 pas, avec des animations de course qui accélèrent elles aussi.",
+      "Score en pas et en pièces, écran de départ, compte à rebours, pause et Game Over ; version jouable dans le navigateur (WebGL)."
+    ],
+    role: "Conception du jeu, programmation, intégration du personnage et des animations Mixamo, construction des niveaux.",
+    tech: ['Unity 3D', 'C#', 'Mixamo', 'URP', 'WebGL'],
+    gallery: ['21', '23', '26', '39', '46', '57'].map(n => `assets/laststation/shot_${n}.jpg`),
+    links: [
+      { label: 'Jouer', url: 'https://riimameddeb-del.itch.io/last-station', main: true },
+      { label: 'Code source', url: 'https://github.com/riimameddeb-del/Last-Station' }
+    ]
+  },
+  {
     id: 'kofi', cat: 'web', catLabel: 'Mobile',
     title: 'Ko-fi',
     meta: 'Application mobile · iOS, Android, Web',
@@ -500,7 +522,6 @@ const PROJECTS = [
 
 /* ======== PROJETS EN COURS ======== */
 const WIP = [
-  { ico: '🚇', title: 'Runner 3D', type: 'Jeu inspiré de Subway Surfers · Unity 3D', desc: "Trains, rails et obstacles, personnage animé avec Mixamo, pièces à ramasser et menu." },
   { ico: '🛋️', title: 'Modélisation 3D', type: 'Blender', desc: "Un salon complet (mobilier, éclairage, matériaux) ; un téléphone et une radio en cours de modélisation." },
   { ico: '🔺', title: 'Escape game VR', type: 'Unreal Engine · Réalité virtuelle', desc: "Un escape game pour casque VR dans lequel le joueur explore l'intérieur d'une pyramide." },
   { ico: '🎓', title: 'StageFlow', type: 'Application web · Équipe de 3', desc: "Gestion des stages entre étudiants et entreprises : Angular, Spring Boot, MySQL, rôles et authentification JWT." },
