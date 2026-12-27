@@ -105,6 +105,12 @@ section.block{padding:110px 0 40px}
 .links a:hover,.links button:hover{border-color:var(--lime);color:var(--lime)}
 .links .main{background:var(--lime);color:#0b0d12;border-color:var(--lime)}
 .links .main:hover{color:#0b0d12;background:#d6ff6e}
+.sf-cover{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;background:linear-gradient(135deg,#14213d 0%,#1d3a6e 55%,#2b5fb3 100%);color:#fff;font-family:var(--sans)}
+.sf-cover .sf-logo{font-size:44px;font-weight:800;letter-spacing:-.02em}
+.sf-cover .sf-logo span{color:#7fd3ff}
+.sf-cover .sf-roles{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sf-cover .sf-roles i{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.sf-cover small{font-family:var(--mono);font-size:12px;opacity:.8}
 .wick-cover{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;background:radial-gradient(circle at 50% 60%,#3a2414 0%,#1a120c 45%,#0b0907 100%);color:#f6e7c8;font-family:var(--sans)}
 .wick-cover .glow{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,170,60,.45),rgba(255,120,30,0) 65%);top:18%}
 .wick-cover .flame{position:relative;font-size:56px;filter:drop-shadow(0 0 18px rgba(255,160,60,.8))}
@@ -377,6 +383,24 @@ const PROJECTS = [
     links: [{ label: 'Code source', url: 'https://github.com/riimameddeb-del/ArtHand' }]
   },
   {
+    id: 'stageflow', cat: 'web', catLabel: 'Web',
+    title: 'StageFlow',
+    meta: '2026 · Application web full stack · Équipe de 3',
+    short: "Plateforme de gestion des stages pour l'Université SESAME : les étudiants postulent aux offres, les entreprises traitent les candidatures et l'administration vérifie et modère.",
+    coverHtml: `<div class="sf-cover"><div class="sf-logo">Stage<span>Flow</span></div><div class="sf-roles"><i>Étudiant</i><i>Entreprise</i><i>Admin</i></div><small>Angular · Spring Boot · MySQL</small></div>`,
+    points: [
+      "Trois espaces selon le rôle : Étudiant, Entreprise et Administrateur, avec authentification par jeton JWT et contrôle des droits côté serveur.",
+      "Étudiant : recherche d'offres avec filtres, tri et pagination, candidature et annulation, signalement d'une offre, profil avec compétences et dépôt de CV en PDF.",
+      "Entreprise : création, modification, clôture et suppression de ses offres, candidatures reçues, acceptation ou refus, téléchargement des CV.",
+      "Administration : statistiques, vérification des entreprises, publication des offres, traitement des signalements, activation des comptes et gestion des compétences.",
+      "API REST Spring Boot en couches (contrôleurs, services, repositories JPA) et base MySQL ; messages d'erreur du serveur affichés clairement dans l'interface Angular.",
+      "Plan de 39 tests fonctionnels couvrant les trois espaces, la session et la sécurité (dépôt de CV trop lourd, faux PDF, accès interdit…)."
+    ],
+    role: "Projet réalisé en équipe de 3.",
+    tech: ['Angular 21', 'TypeScript', 'Spring Boot', 'Java 21', 'Spring Security', 'JWT', 'MySQL'],
+    links: [{ label: 'Code source', url: 'https://github.com/riimameddeb-del/StageFlow' }]
+  },
+  {
     id: 'journey', cat: 'jeux', catLabel: 'Jeu',
     title: 'Journey Sésame',
     meta: '2026 · Jeu de plateforme 2D',
@@ -524,7 +548,6 @@ const PROJECTS = [
 const WIP = [
   { ico: '🛋️', title: 'Modélisation 3D', type: 'Blender', desc: "Un salon complet (mobilier, éclairage, matériaux) ; un téléphone et une radio en cours de modélisation." },
   { ico: '🔺', title: 'Escape game VR', type: 'Unreal Engine · Réalité virtuelle', desc: "Un escape game pour casque VR dans lequel le joueur explore l'intérieur d'une pyramide." },
-  { ico: '🎓', title: 'StageFlow', type: 'Application web · Équipe de 3', desc: "Gestion des stages entre étudiants et entreprises : Angular, Spring Boot, MySQL, rôles et authentification JWT." },
   { ico: '🔎', title: 'UniSearch', type: 'Moteur de recherche', desc: "Indexation et recherche de documents dans un corpus universitaire." }
 ];
 
