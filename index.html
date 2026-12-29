@@ -401,6 +401,25 @@ const PROJECTS = [
     links: [{ label: 'Code source', url: 'https://github.com/riimameddeb-del/StageFlow' }]
   },
   {
+    id: 'unisearch', cat: 'web', catLabel: 'Web',
+    title: 'UniSearch',
+    meta: '2026 · Moteur de recherche documentaire · Équipe de 4',
+    short: "Mini-système de recherche d'information pour l'université : on ajoute des cours en PDF, ils sont indexés automatiquement, et une recherche par mots-clés les classe par pertinence.",
+    cover: 'assets/unisearch/poster.jpg',
+    video: { type: 'mp4', src: 'assets/unisearch/demo.mp4', poster: 'assets/unisearch/poster.jpg' },
+    points: [
+      "Ajout d'un PDF : extraction du texte avec Apache PDFBox, puis indexation automatique.",
+      "Prétraitement dans un service Python (FastAPI) : normalisation, mots vides anglais, stemming de Porter avec NLTK (indexing et indexed deviennent index).",
+      "Index inversé stocké dans MySQL : pour chaque terme, les documents qui le contiennent et sa fréquence.",
+      "Classement des résultats par pondération TF-IDF et similarité cosinus, avec le score affiché et le PDF à télécharger.",
+      "Trois rôles avec Spring Security : étudiant (recherche), enseignant (ajout et statistiques), administrateur (réindexer, supprimer)."
+    ],
+    role: "Projet réalisé en équipe de 4.",
+    tech: ['Java 21', 'Spring Boot', 'Spring Security', 'Thymeleaf', 'MySQL', 'Python', 'FastAPI', 'NLTK'],
+    gallery: ['recherche', 'ajout', 'admin', 'accueil'].map(n => `assets/unisearch/shot_${n}.jpg`),
+    links: [{ label: 'Code source', url: 'https://github.com/riimameddeb-del/Unisearch', main: true }]
+  },
+  {
     id: 'journey', cat: 'jeux', catLabel: 'Jeu',
     title: 'Journey Sésame',
     meta: '2026 · Jeu de plateforme 2D',
@@ -548,7 +567,6 @@ const PROJECTS = [
 const WIP = [
   { ico: '🛋️', title: 'Modélisation 3D', type: 'Blender', desc: "Un salon complet (mobilier, éclairage, matériaux) ; un téléphone et une radio en cours de modélisation." },
   { ico: '🔺', title: 'Escape game VR', type: 'Unreal Engine · Réalité virtuelle', desc: "Un escape game pour casque VR dans lequel le joueur explore l'intérieur d'une pyramide." },
-  { ico: '🔎', title: 'UniSearch', type: 'Moteur de recherche', desc: "Indexation et recherche de documents dans un corpus universitaire." }
 ];
 
 /* ======== RENDU ======== */
